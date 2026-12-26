@@ -1,26 +1,292 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    min-height: 100dvh;
+    color: #062644;
+    background-color: #dcefff;
+    overflow-x: clip;
+  }
+
+  .dark body {
+    color: #eef8ff;
+    background-color: #020c1a;
+  }
+
+  ::selection {
+    background: rgba(14, 165, 233, 0.28);
+    color: #042038;
+  }
+
+  .dark ::selection {
+    background: rgba(56, 189, 248, 0.35);
+    color: #f0f9ff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Lapis 1: Latar air (gradasi + /water.jpg) bergerak pelan 30 detik */
+  .water-bg-layer {
+    background-color: #dcefff;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(244, 250, 255, 0.85),
+        rgba(220, 239, 255, 0.6)
+      ),
+      url("/water.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    animation: waterFlow 30s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .dark .water-bg-layer {
+    background-color: #020c1a;
+    background-image:
+      linear-gradient(180deg, rgba(2, 16, 36, 0.88), rgba(6, 38, 72, 0.64)),
+      url("/water.jpg");
+  }
+
+  /* Lapis 2: Kartu kaca liquid glass utama (bisa langsung dipakai di mana saja) */
+  .glass,
+  .glass-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    box-shadow:
+      0 8px 32px rgba(0, 80, 180, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .dark .glass,
+  .dark .glass-card {
+    background: rgba(6, 28, 58, 0.42);
+    border: 1px solid rgba(186, 230, 253, 0.22);
+    box-shadow:
+      0 12px 36px rgba(0, 8, 22, 0.52),
+      inset 0 1px 0 rgba(224, 242, 254, 0.22);
+  }
+
+  /* Kapsul navigasi atas & bawah */
+  .glass-nav-capsule {
+    background: rgba(255, 255, 255, 0.44);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    box-shadow:
+      0 8px 28px rgba(0, 80, 180, 0.13),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .dark .glass-nav-capsule {
+    background: rgba(6, 28, 58, 0.48);
+    border: 1px solid rgba(186, 230, 253, 0.24);
+    box-shadow:
+      0 12px 32px rgba(0, 6, 18, 0.58),
+      inset 0 1px 0 rgba(224, 242, 254, 0.24);
+  }
+
+  /* Bilah statistik 3 kolom */
+  .glass-stats {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    box-shadow:
+      0 8px 32px rgba(0, 80, 180, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .dark .glass-stats {
+    background: rgba(6, 28, 58, 0.42);
+    border: 1px solid rgba(186, 230, 253, 0.22);
+    box-shadow:
+      0 12px 34px rgba(0, 8, 22, 0.5),
+      inset 0 1px 0 rgba(224, 242, 254, 0.22);
+  }
+
+  /* Pill / chip / tombol sekunder */
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.46);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    box-shadow:
+      0 6px 20px rgba(0, 80, 180, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  }
+
+  .dark .glass-pill {
+    background: rgba(14, 48, 92, 0.38);
+    border: 1px solid rgba(186, 230, 253, 0.24);
+    box-shadow:
+      0 8px 22px rgba(0, 8, 22, 0.46),
+      inset 0 1px 0 rgba(224, 242, 254, 0.22);
+  }
+
+  /* Tombol utama biru air */
+  .glass-btn-primary {
+    color: #ffffff;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 211, 238, 0.9) 0%,
+      rgba(14, 165, 233, 0.92) 50%,
+      rgba(2, 102, 232, 0.92) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+      0 8px 24px rgba(0, 102, 232, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  }
+
+  .dark .glass-btn-primary {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.88) 0%,
+      rgba(14, 165, 233, 0.9) 50%,
+      rgba(37, 99, 235, 0.9) 100%
+    );
+    border: 1px solid rgba(224, 242, 254, 0.38);
+    box-shadow:
+      0 10px 26px rgba(14, 165, 233, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.52);
+  }
+
+  /* Input & textarea kaca */
+  .glass-input {
+    background: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    color: #062644;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .glass-input::placeholder {
+    color: rgba(6, 38, 68, 0.45);
+  }
+
+  .glass-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.58);
+    border-color: rgba(14, 165, 233, 0.65);
+    box-shadow:
+      0 0 0 3px rgba(56, 189, 248, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .dark .glass-input {
+    background: rgba(8, 32, 64, 0.44);
+    border: 1px solid rgba(186, 230, 253, 0.22);
+    color: #eef8ff;
+    box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.14);
+  }
+
+  .dark .glass-input::placeholder {
+    color: rgba(224, 242, 254, 0.42);
+  }
+
+  .dark .glass-input:focus {
+    background: rgba(12, 42, 82, 0.58);
+    border-color: rgba(56, 189, 248, 0.65);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  }
+
+  /* Cincin air foto profil */
+  .water-ring-outer {
+    background: rgba(255, 255, 255, 0.42);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow:
+      0 14px 36px rgba(0, 80, 180, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -2px 6px rgba(14, 165, 233, 0.16);
+  }
+
+  .dark .water-ring-outer {
+    background: rgba(14, 48, 92, 0.36);
+    border: 1.5px solid rgba(186, 230, 253, 0.32);
+    box-shadow:
+      0 16px 40px rgba(0, 8, 22, 0.65),
+      0 0 28px rgba(56, 189, 248, 0.22),
+      inset 0 1px 0 rgba(224, 242, 254, 0.28);
+  }
+
+  /* Panel kaca lebih pekat untuk drawer & modal */
+  .glass-surface-strong {
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 20px 52px rgba(0, 80, 180, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .dark .glass-surface-strong {
+    background: rgba(6, 28, 58, 0.76);
+    border: 1px solid rgba(186, 230, 253, 0.24);
+    box-shadow:
+      0 22px 56px rgba(0, 4, 14, 0.74),
+      inset 0 1px 0 rgba(224, 242, 254, 0.24);
+  }
+}
+
+/* Gerakan latar air mengalir pelan (30 detik, aspect ratio tetap utuh di HP) */
+@keyframes waterFlow {
+  0%,
+  100% {
+    transform: translate3d(-2.5%, -1.5%, 0);
+  }
+  50% {
+    transform: translate3d(2.5%, 1.5%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-bg-layer {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Scrollbar halus bernuansa air */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.45);
 }
